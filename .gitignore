@@ -1,0 +1,19 @@
+# editors / tooling
+.idea/
+.vscode/
+.DS_Store
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# caches and regenerable data
+.cache/
+data/cache/
+data/hidden/
+data/fitted/
+experiments/results/*_smoke.json

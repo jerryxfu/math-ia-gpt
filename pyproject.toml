@@ -1,0 +1,59 @@
+[project]
+name = "mathia"
+version = "0.1.0"
+description = "How does GPT-2 represent numbers? A line, circles of fixed period, and where they live — measured with least squares and a shuffle null."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+authors = [{ name = "Jerry Xu-Fu" }]
+dependencies = [
+    "numpy>=1.26",
+    "requests>=2.32",
+    "matplotlib>=3.9",
+    "pandas>=2.2",
+    "transformers>=4.44",
+    "safetensors>=0.4",
+    "torch>=2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.6",
+]
+
+# torch comes from the CPU index on every platform (MPS on the Mac is included in these wheels).
+# No CUDA anywhere: the whole study runs in minutes on a laptop.
+[tool.uv]
+package = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mathia"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not model and not slow'"
+markers = [
+    "model: needs the real GPT-2 weights (skipped by default; run with -m model)",
+    "slow: slow test (skipped by default)",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests", "experiments"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

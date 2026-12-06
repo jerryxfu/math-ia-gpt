@@ -1,0 +1,86 @@
+{
+  "inventory": {
+    "both": {
+      "clean_range": [
+        0,
+        361
+      ],
+      "count": 505
+    },
+    "forms": {
+      "bare": {
+        "clean_range": [
+          0,
+          520
+        ],
+        "count": 820,
+        "first_gaps": [
+          [
+            521,
+            521
+          ],
+          [
+            527,
+            527
+          ],
+          [
+            531,
+            532
+          ],
+          [
+            534,
+            534
+          ],
+          [
+            539,
+            539
+          ]
+        ],
+        "n_runs": 71
+      },
+      "space": {
+        "clean_range": [
+          0,
+          361
+        ],
+        "count": 506,
+        "first_gaps": [
+          [
+            362,
+            362
+          ],
+          [
+            381,
+            382
+          ],
+          [
+            391,
+            391
+          ],
+          [
+            393,
+            394
+          ],
+          [
+            397,
+            397
+          ]
+        ],
+        "n_runs": 71
+      }
+    },
+    "max_n": 1000
+  },
+  "kind": "inventory",
+  "model_id": "openai-community/gpt2",
+  "provenance": {
+    "created": "2026-09-11T11:35:48-04:00",
+    "git_commit": "a66c53767e4e1193d6400f356329a51380df34df",
+    "numpy": "2.5.3",
+    "python": "3.12.13",
+    "torch": "2.14.0",
+    "transformers": "5.17.0"
+  },
+  "schema": 1,
+  "smoke": false
+}

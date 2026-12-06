@@ -1,0 +1,10 @@
+quantity,value
+positions used,1–1022 (m = 1022)
+VE_PCA3 (ceiling),91.1
+T* (best period),575.8
+VE(T*),83.9
+null p99 at T* (k = 3),0.6
+null mean at T,0.29
+analytic null k/(m−1),0.29
+VE(T*) / VE_PCA3,0.92 (needs ≥ 0.6)
+verdict,PASS
